@@ -1,0 +1,18 @@
+﻿namespace LMSystem.Models
+{
+    public class StudentIndexViewModel
+    {
+        // Search Filter
+        public string? SearchTerm { get; set; }
+
+        // Pagination
+        public int CurrentPage { get; set; }
+
+        public int TotalPages { get; set; }
+
+        public int PageSize { get; set; } = 5;
+
+        // Student List
+        public List<StudentModel> Students { get; set; } = new List<StudentModel>();
+    }
+}

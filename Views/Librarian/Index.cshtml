@@ -1,0 +1,169 @@
+﻿@model LMSystem.Models.LibrarianIndexViewModel
+
+@{
+    ViewData["Title"] = "Librarians";
+    int serialNo = (Model.CurrentPage - 1) * Model.PageSize + 1;
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Librarian List</h2>
+
+        <a asp-controller="Dashboard"
+           asp-action="Index"
+           class="btn btn-secondary">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <div class="row mb-3">
+
+        <div class="col-md-6">
+            <a asp-action="Create"
+               class="btn btn-primary">
+                Add Librarian
+            </a>
+        </div>
+
+        <div class="col-md-6">
+
+            <form asp-action="Index" method="get" class="d-flex justify-content-end">
+
+                <input type="text"
+                       name="searchTerm"
+                       value="@Model.SearchTerm"
+                       class="form-control me-2"
+                       placeholder="Search by Name or Phone" />
+
+                <button type="submit" class="btn btn-success me-2">
+                    Search
+                </button>
+
+                @if (!string.IsNullOrEmpty(Model.SearchTerm))
+                {
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+                        Clear
+                    </a>
+                }
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+            <tr>
+                <th>S.No</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model.Librarians.Count > 0)
+            {
+                @foreach (var librarian in Model.Librarians)
+                {
+                    <tr>
+
+                        <td>@serialNo</td>
+
+                        <td>@librarian.Name</td>
+
+                        <td>@librarian.Age</td>
+
+                        <td>@librarian.Phone</td>
+
+                        <td>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@librarian.LibrarianId"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@librarian.LibrarianId"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete this librarian?');">
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    serialNo++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No librarians found.
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav>
+
+            <ul class="pagination justify-content-center">
+
+                <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(Model.CurrentPage - 1)"
+                       asp-route-searchTerm="@Model.SearchTerm">
+                        Previous
+                    </a>
+
+                </li>
+
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@i"
+                           asp-route-searchTerm="@Model.SearchTerm">
+                            @i
+                        </a>
+
+                    </li>
+                }
+
+                <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(Model.CurrentPage + 1)"
+                       asp-route-searchTerm="@Model.SearchTerm">
+                        Next
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </nav>
+    }
+
+</div>

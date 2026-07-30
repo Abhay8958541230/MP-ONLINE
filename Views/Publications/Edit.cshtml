@@ -1,0 +1,81 @@
+﻿@model LMSystem.Models.Publication
+
+@{
+    string currentType = ViewData["CurrentType"]?.ToString() ?? "Newspaper";
+    ViewData["Title"] = "Edit " + currentType;
+}
+
+<div class="container mt-5" style="max-width:700px;">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning text-dark">
+            <h3>Edit @currentType</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Edit" method="post">
+
+                <input asp-for="Id" type="hidden" />
+                <input asp-for="Type" type="hidden" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Publisher" class="form-label"></label>
+                    <input asp-for="Publisher" class="form-control" />
+                    <span asp-validation-for="Publisher" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PublishedDate" class="form-label"></label>
+                    <input asp-for="PublishedDate"
+                           type="date"
+                           class="form-control" />
+                    <span asp-validation-for="PublishedDate" class="text-danger"></span>
+                </div>
+
+                <div class="form-check form-switch mb-4">
+
+                    <input asp-for="IsAvailable"
+                           class="form-check-input"
+                           type="checkbox"
+                           id="availableSwitch" />
+
+                    <label class="form-check-label"
+                           for="availableSwitch">
+                        Available
+                    </label>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-warning text-white">
+                    Update
+                </button>
+
+                <a asp-action="Index"
+                   asp-route-type="@currentType"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}
